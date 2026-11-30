@@ -184,6 +184,40 @@ dr are healthy in all three sessions, so the model below uses just the phase bet
   but this assumes a single C-curve centred at T10, and 1 mm of error moves the result about 4-5 deg.
 - Reseat spread per row 0.7-5 mm SD, smaller than on 11-22 (about 5 mm).
 
+## Three no-new-stamp tricks (2026-11-30, `tricks.py`)
+
+Aligned and severe held out one pass at a time, moderate blind. `tricks.py` = ul-dr discs (all
+sessions); `tricks.py dl` = 3 discs (fine on 11-22/23, broken on 11-25). Centred stamps only.
+
+**Noise floor first.** The healthy mold (design 7.0 deg) reads 37-51 deg by segment Cobb from centred
+stamps (single passes 18-113). Noise of ~5 mm on points 25-30 mm apart inflates max-minus-min tilt, so a
+centred-stamp segment Cobb does not separate healthy from moderate. The earlier 30.6 vs 30.8 moderate
+match means little on its own.
+
+| Cobb (deg), ul-dr ridge | aligned (7.0) | severe (47.4) | moderate (30.8) |
+|---|---|---|---|
+| A segment Cobb of median spine | 50.7 | 46.8 | 32.1 |
+| B median of pass Cobbs | 59.6 | 57.7 | 32.4 |
+| C Huber cubic through all centred stamps | 30.2 | 52.1 | 25.1 |
+| D median spine, >5 mm outliers replaced by C | 32.1 | 47.4 | 32.1 |
+
+1. **Robust readout.** The robust curve (C) cuts the healthy false reading most (51 to 30 deg; 37 to 27
+   with 3 discs) and keeps the curved molds near design. The median of pass Cobbs (B) is worse: every
+   pass is inflated by noise. Still not enough to call healthy healthy.
+2. **Pair training** (ridge on features and labels centred within session+mold+row). Lower per-stamp
+   error on healthy (centred MAE 8.3 to 6.6 mm, 3 discs 5.2 to 4.2) and moderate (5.4 to 4.5, worst 20.6
+   to 15.6), healthy Cobb 51 to 25. But the severe mold reads 28-37 deg and its C-bow 11 vs 19 mm: within a
+   row the head moves relative to the spine and to the mold walls together, so pairs learn the mold-wall
+   cue again. Cross-mold pairs (same head spot and row, different mold) would isolate the spine.
+3. **Template matching.** As a locator it is worse (severe centred MAE 7.5 vs 3.8 mm) and fails on 11-25
+   (moderate reads at the grid edge): it is too sensitive to small day-to-day phase shifts. As a
+   bad-stamp score it works: with 3 discs it flags 100 % of 11-25 stamps (bad ur), 0 % of 11-22 and 4 % of
+   11-23 (99th-percentile threshold). With ul-dr, 11-25 moderate stamps score 7-9 vs a training median of
+   0.36. It does not single out the bad moderate T12.
+
+C-bow (half-sine amplitude) per pass, 3 discs: healthy -3.9..+4.3 mm, severe 20.8-21.7 (design 1.4 and
+19.0). That screen still separates healthy from severe; on the moderate it fails because of T12.
+
 ## Training on the middle three vertebrae only (2026-11-27, `middle_three.py`)
 
 Same ul-dr phase model, trained either on all 5 vertebrae or only on stamps whose nearest process is
