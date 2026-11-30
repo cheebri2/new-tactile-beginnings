@@ -1,0 +1,25 @@
+scheme,method,stamps,mold,n on,n off,on called on,off called off,AUC,threshold mm
+pass held out,|offset|,all stamps,all,52,176,0.731,0.722,0.805,6.25
+pass held out,|offset|,all stamps,aligned,37,125,0.811,0.656,0.808,6.7
+pass held out,|offset|,all stamps,severe,15,51,0.533,0.882,0.814,5.25
+pass held out,|offset|,centred (x = 0),all,40,9,0.8,1.0,0.933,6.25
+pass held out,|offset|,centred (x = 0),aligned,37,0,0.811,,,6.7
+pass held out,|offset|,centred (x = 0),severe,3,9,0.667,1.0,1.0,5.25
+pass held out,distance,all stamps,all,52,176,0.769,0.597,0.722,7.1
+pass held out,distance,all stamps,aligned,37,125,0.892,0.488,0.737,7.15
+pass held out,distance,all stamps,severe,15,51,0.467,0.863,0.788,6.3
+pass held out,distance,centred (x = 0),all,40,9,0.85,1.0,0.925,7.1
+pass held out,distance,centred (x = 0),aligned,37,0,0.892,,,7.15
+pass held out,distance,centred (x = 0),severe,3,9,0.333,1.0,0.667,6.3
+mold held out,|offset|,all stamps,all,52,176,0.481,0.676,0.578,5.1
+mold held out,|offset|,all stamps,aligned,37,125,0.432,0.616,0.528,5.1
+mold held out,|offset|,all stamps,severe,15,51,0.6,0.824,0.731,4.35
+mold held out,|offset|,centred (x = 0),all,40,9,0.45,0.778,0.539,5.1
+mold held out,|offset|,centred (x = 0),aligned,37,0,0.432,,,5.1
+mold held out,|offset|,centred (x = 0),severe,3,9,0.667,0.778,0.778,4.35
+mold held out,distance,all stamps,all,52,176,0.635,0.42,0.508,7.25
+mold held out,distance,all stamps,aligned,37,125,0.703,0.28,0.48,7.25
+mold held out,distance,all stamps,severe,15,51,0.467,0.765,0.66,6.15
+mold held out,distance,centred (x = 0),all,40,9,0.675,0.778,0.636,7.25
+mold held out,distance,centred (x = 0),aligned,37,0,0.703,,,7.25
+mold held out,distance,centred (x = 0),severe,3,9,0.333,0.778,0.37,6.15

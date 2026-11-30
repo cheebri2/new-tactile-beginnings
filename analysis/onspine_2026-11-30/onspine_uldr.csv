@@ -1,0 +1,33 @@
+scheme,method,stamps,mold,n on,n off,on called on,off called off,AUC,threshold mm
+pass held out,|offset|,all stamps,all,61,187,0.623,0.69,0.694,5.45
+pass held out,|offset|,all stamps,aligned,41,125,0.659,0.688,0.698,5.45
+pass held out,|offset|,all stamps,moderate,3,9,0.667,0.333,0.704,5.2
+pass held out,|offset|,all stamps,severe,17,53,0.529,0.755,0.688,6.0
+pass held out,|offset|,centred (x = 0),all,49,20,0.673,0.55,0.642,5.45
+pass held out,|offset|,centred (x = 0),aligned,41,0,0.659,,,5.45
+pass held out,|offset|,centred (x = 0),moderate,3,9,0.667,0.333,0.704,5.2
+pass held out,|offset|,centred (x = 0),severe,5,11,0.8,0.727,0.727,5.75
+pass held out,distance,all stamps,all,61,187,0.475,0.872,0.679,5.225
+pass held out,distance,all stamps,aligned,41,125,0.561,0.872,0.704,5.25
+pass held out,distance,all stamps,moderate,3,9,1.0,0.556,0.556,5.15
+pass held out,distance,all stamps,severe,17,53,0.176,0.925,0.735,5.15
+pass held out,distance,centred (x = 0),all,49,20,0.571,0.75,0.698,5.2
+pass held out,distance,centred (x = 0),aligned,41,0,0.561,,,5.25
+pass held out,distance,centred (x = 0),moderate,3,9,1.0,0.556,0.556,5.15
+pass held out,distance,centred (x = 0),severe,5,11,0.4,0.909,0.764,5.15
+mold held out,|offset|,all stamps,all,61,187,0.459,0.668,0.553,5.5
+mold held out,|offset|,all stamps,aligned,41,125,0.415,0.68,0.515,5.5
+mold held out,|offset|,all stamps,moderate,3,9,0.667,0.667,0.556,5.75
+mold held out,|offset|,all stamps,severe,17,53,0.529,0.642,0.626,4.75
+mold held out,|offset|,centred (x = 0),all,49,20,0.449,0.4,0.396,5.5
+mold held out,|offset|,centred (x = 0),aligned,41,0,0.415,,,5.5
+mold held out,|offset|,centred (x = 0),moderate,3,9,0.667,0.667,0.556,5.75
+mold held out,|offset|,centred (x = 0),severe,5,11,0.6,0.182,0.455,4.75
+mold held out,distance,all stamps,all,61,187,0.623,0.417,0.624,7.5
+mold held out,distance,all stamps,aligned,41,125,0.829,0.248,0.655,7.5
+mold held out,distance,all stamps,moderate,3,9,0.0,0.556,0.556,5.0
+mold held out,distance,all stamps,severe,17,53,0.235,0.792,0.584,5.05
+mold held out,distance,centred (x = 0),all,49,20,0.735,0.65,0.644,7.5
+mold held out,distance,centred (x = 0),aligned,41,0,0.829,,,7.5
+mold held out,distance,centred (x = 0),moderate,3,9,0.0,0.556,0.556,5.0
+mold held out,distance,centred (x = 0),severe,5,11,0.4,0.727,0.509,5.05
