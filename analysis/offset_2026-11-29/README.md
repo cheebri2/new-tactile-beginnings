@@ -43,3 +43,28 @@ features are unlike anything in training (it flagged every 11-25 stamp when the 
    to 5.2 mm on the aligned mold and 3.8 to 3.0 on severe (`tricks.py dl`).
 2. 3-5 centred passes per position and take the median.
 3. A few stamps at -5 and +5 mm on the moderate mold, so the model learns small offsets on a curved mold.
+
+## 3 working discs, 11-22 + 11-23 only (bri, 2026-11-29)
+
+Leaves out the 11-25 stamps (recorded ur, phantom dr, was bad that day) and uses all three discs that
+worked on 11-22/23 (recorded ul, ur, dr). No moderate stamps left to test on.
+
+```
+python offset.py train    --bad-discs dl --sessions 2026-11-22 2026-11-23 --model models/offset_3disc.json
+python offset.py evaluate --bad-discs dl --sessions 2026-11-22 2026-11-23
+```
+
+| centred stamps, MAE per stamp (mm) | aligned 11-22 | severe 11-23 |
+|---|---|---|
+| 3 discs, pass held out | **4.3** | **2.8** |
+| ul-dr only, same stamps, pass held out | 5.9 | 3.2 |
+| 3 discs, mold held out | 7.7 | 3.9 |
+| ul-dr only, mold held out | 8.9 | 4.7 |
+| always answering 0 | 1.0 | 7.0 |
+
+- Severe, median of 3 passes per vertebra: -0.5, -0.2, +1.4, -1.2, +3.1 mm off. Side right every time.
+- The aligned mold still reads worse than answering 0: single stamps scatter 4 mm (up to 20 mm), so
+  offsets under about 5 mm can't be told from a straight spine.
+- `models/offset_3disc.json` only works on data where recorded ur is healthy.
+
+![offset 3 discs](offset_eval_3disc.png)

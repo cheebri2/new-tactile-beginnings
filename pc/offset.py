@@ -26,9 +26,11 @@ from locator import stamps, mold_of
 TURN, BAD, FMAX = "cw90", ["dl", "ur"], 200
 
 
-def labelled(data):
-    tr, fe = locate.load(data, TURN, BAD)
+def labelled(data, bad=BAD, sessions=None):
+    tr, fe = locate.load(data, TURN, bad)
     st = stamps(tr, list(locate.OBJECT_MOLD))
+    if sessions:
+        st = st[st.session.astype(str).isin(sessions)].reset_index(drop=True)
     st["mold"] = mold_of(st)
     st["spine_true"] = [float(locate.spine_x_at(y, m)) for y, m in zip(st.y_mm, st.mold)]
     st["label"] = st.x_mm - st.spine_true
@@ -61,11 +63,11 @@ def features(fe, ids, chans=None, freqs=None):
 
 
 def train(a):
-    st, fe = labelled(a.data)
+    st, fe = labelled(a.data, a.bad_discs, a.sessions)
     X, names, ch, fr = features(fe, st.trial_id)
     m = fit(X, st.label.to_numpy(float), st.pass_id.to_numpy())
     sc = score(m, X)
-    out = {"turn": TURN, "bad_discs": BAD, "channels": ch, "freqs": [float(f) for f in fr],
+    out = {"turn": TURN, "bad_discs": a.bad_discs, "channels": ch, "freqs": [float(f) for f in fr],
            "mu": m["ridge"]["mu"].tolist(), "sd": m["ridge"]["sd"].tolist(), "w": m["ridge"]["w"].tolist(),
            "b": m["ridge"]["b"], "alpha": m["ridge"]["alpha"], "slope": m["slope"], "icpt": m["icpt"],
            "tcoef": m["tcoef"].tolist(), "tsd": m["tsd"].tolist(),
@@ -101,7 +103,7 @@ def predict(a):
 
 
 def evaluate(a):
-    st, fe = labelled(a.data)
+    st, fe = labelled(a.data, a.bad_discs, a.sessions)
     X = features(fe, st.trial_id)[0]
     y = st.label.to_numpy(float)
     rows = []
@@ -167,6 +169,9 @@ def main():
         q = s.add_parser(name)
         q.add_argument("--data", default="final_data")
         q.add_argument("--model", default="models/offset.json")
+        if name != "predict":
+            q.add_argument("--bad-discs", nargs="*", default=BAD, help="recorded names to leave out")
+            q.add_argument("--sessions", nargs="*", default=None, help="only these sessions (default: all)")
     s.choices["evaluate"].add_argument("--out", default="training/results/offset/evaluate.csv")
     s.choices["predict"].add_argument("--out", default="training/results/offset/predictions.csv")
     s.choices["predict"].add_argument("--objects", nargs="*", default=None)
