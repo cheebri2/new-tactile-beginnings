@@ -1,0 +1,10 @@
+locator,mold,centred MAE (mm),all-stamp MAE (mm),worst centred (mm)
+ridge,aligned,5.2,5.0,26.8
+ridge,severe,3.0,5.8,13.2
+ridge,moderate,27.1,27.1,60.1
+pairs,aligned,4.2,4.6,14.7
+pairs,severe,4.0,4.8,10.6
+pairs,moderate,16.0,16.0,37.0
+template,aligned,9.3,7.0,18.7
+template,severe,8.6,9.0,20.1
+template,moderate,23.9,23.9,31.3
