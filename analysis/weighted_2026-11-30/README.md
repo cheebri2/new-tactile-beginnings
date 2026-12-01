@@ -126,3 +126,89 @@ python analysis/weighted_2026-11-30/plan_scan.py --port COM3  # adds paste-ready
 Default: healthy + severe, rows 0/30/60/85/125, x = -10/-5/0/+5/+10, 2 passes = 100 stamps + 6 blanks.
 Row order is random, molds alternate within a row, x order is random within each block, and the second
 reseat is a whole second pass. `--seed`, `--passes`, `--molds` (add `moderate`), `--rows`, `--xs` change it.
+
+## 5. Lateral-scan run (evening of 11-30, plan_scan.py seed 1)
+
+100 stamps + 6 blanks, 22:25-00:06: healthy and severe, rows y = 0/30/60/85/125, head x = -10/-5/0/+5/+10
+in random order, 2 passes, weight on, head cw90 (3 stamps dropped for lost USB blocks). Run:
+
+```
+cd pc
+python ../analysis/weighted_2026-11-30/scan.py --data final_data      # full printout in scan_output.txt
+```
+
+### Data quality: the weight fixed reseating; slow drift is now the limit
+
+SNR is unchanged (recorded ul 50, dr 55, dl 47, ur 43 dB). dl stayed healthy all evening; ur still weak.
+
+Phase-between-discs distance (ul-dr, 50-200 Hz) between two stamps at the **same spot**, by how far apart
+in time they were taken:
+
+| stamps taken... | unweighted (11-22/23/25) | weighted |
+|---|---|---|
+| back to back (< 2 min) | 0.15-0.24 | **0.06** |
+| 2-40 min apart | 0.15-0.99 | 0.17-0.18 |
+| 40-80 min apart | 0.36 | 0.27 |
+
+So the weight makes back-to-back reseats about 3x more alike. But the afternoon's very tight numbers
+(section 1) came from back-to-back reseats. Once the same spot is re-stamped 10+ minutes later, the
+difference is about as big as without the weight. Something slow (silicone creep under the weight,
+temperature, disc coupling) now dominates.
+
+### Healthy vs severe classification: works
+
+Ridge classifier on phase between ul, dr, dl (`scan_classify.csv`):
+
+| held out | single stamp | whole 5-stamp row scan |
+|---|---|---|
+| a pass (other pass of the same rows in training) | 91 % | **100 %** (20/20) |
+| the vertebra row (that mold + y never seen) | 81 % | **90 %** (18/20) |
+
+Earlier batches had healthy and severe on different days, so their classification was confounded with
+the day. This is the first time it holds with both molds interleaved in one session.
+
+### Spine location from the scan shape: doesn't work yet
+
+Each row's 5 stamps are read together: features are de-meaned within the scan (removing that vertebra's
+own baseline and any slow drift), then a template of "how the signal changes with head-to-spine offset"
+learned on the other rows is slid along to find the spine (vertebra row held out). `scan_locate.csv`:
+
+| MAE (mm) | healthy | severe |
+|---|---|---|
+| lateral scan, one pass | 6.4 | 9.1 |
+| lateral scan, mean of 2 passes | 2.2 | 8.5 |
+| single centred stamp, ridge (offset.py) | 18.3 | 21.3 |
+| always answer 0 | 0.9 | 7.0 |
+
+The scan is far better than a single stamp, but still no better than answering 0. On severe it gets the
+side right in only 17 % of rows where the spine is 3 mm or more off. The reason: the shape of a scan
+across the 5 head positions correlates ~0.4 with *every* other scan, whether it's the same row on the
+other pass, another row of the same mold or the other mold. There is a common response to moving the
+head in the mold, but nothing in the shape is specific to where the spine is beyond the noise. That matches
+the 11-23 finding that the signal mostly follows the head's place in the mold (side walls).
+
+![scan locate](fig5_scan_locate.png)
+
+### Cobb: not measurable yet
+
+Segment Cobb from the 5 located rows (`scan_cobb.csv`; design at these rows: severe 41.2°, healthy 3.8°):
+
+| | pass 1 | pass 2 | mean of passes |
+|---|---|---|---|
+| severe | 19.8° | 24.4° | 10.3° |
+| healthy | 34.9° | 18.4° | 14.5° |
+
+Healthy and severe read the same. For comparison, the earlier unweighted numbers that looked good
+(severe 34.6°, 44.4°) had severe stamps from the same session in training. In this run the row being read
+is never in training, which is the honest test, and the healthy mold read 37-51° in the 11-30 centred
+noise-floor check too.
+
+### Where this leaves things
+
+- **Use it as a classifier**: healthy vs severe from one 5-stamp row scan is 90-100 %, and it held up
+  with the vertebra held out.
+- **Spine position / Cobb needs a different signal or geometry**, not more of the same stamps. The sensor
+  reliably tells *which mold* and *where the head sits in the mold*, but not where the process is under
+  it at the ±10 mm scale. Things worth trying: a wider mold (or a test with no side walls) to see whether
+  the walls are masking the spine, a finer scan step over ±20 mm, and a re-zero blank every ~10 minutes to
+  measure and remove the slow drift.
