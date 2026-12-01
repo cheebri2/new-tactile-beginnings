@@ -63,7 +63,7 @@ shows the sensor sees a difference between molds, not yet that it reads the spin
 |---|---|---|
 | A: saved `models/offset.json` (ul-dr, trained on unweighted 11-22/23/25) | 6.5 mm | 12.6 mm |
 | B: same, retrained with 11-30 added, the 11-30 row being read held out | 4.3 mm | 8.0 mm |
-| always answering 0 | 0.6 mm | 7.0 mm |
+| always answering 0 | 0.9 mm | 7.0 mm |
 
 The old model reads 11-30 with a large rightward bias (rows repeat within ~1 mm but sit 5-18 mm off). The
 weighted stamps are a new regime that the unweighted training doesn't cover. Training on 11-30 alone (row
