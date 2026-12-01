@@ -1,0 +1,77 @@
+Median amplitude and SNR per disc, centred stamps, 50-200 Hz (recorded disc names)
+                        amp                      snr_db                  
+channel                 dl     dr     ul     ur     dl    dr    ul    ur
+session    mold                                                         
+2026-11-22 aligned   151.1   90.0   76.9  284.3   21.0  50.7  46.0  55.7
+2026-11-23 severe    218.0  124.6  134.8  374.2   38.2  53.3  52.7  60.1
+2026-11-25 aligned   111.8   32.3  111.0   38.7   49.6  42.4  50.1  41.1
+           moderate   87.0   69.1  127.2   33.5   53.4  47.8  51.8  41.2
+           severe    146.9   46.9   83.7   70.2   49.1  46.2  46.0  44.9
+2026-11-30 aligned    66.3  121.4   87.3   53.0   48.6  54.7  49.8  46.2
+           severe     55.4  101.9  109.9   86.3   42.6  52.9  46.4  45.0 
+
+Reseat spread, median over rows (deg / dB)
+                      reseats  phase ul-dr (deg)  phase ul-ur (deg)  phase dr-ur (deg)  phase dl-ul (deg)  phase dl-dr (deg)  phase dl-ur (deg)  amp ul (dB)  amp dr (dB)  amp dl (dB)  amp ur (dB)
+session    mold                                                                                                                                                                                   
+2026-11-22 aligned       5.0                8.0                9.2                6.7               13.5               27.1               13.4          2.5          2.1          5.5          1.2
+2026-11-23 severe        3.0                5.5                6.0                3.9                6.8               10.2                7.4          1.3          1.1          1.2          0.4
+2026-11-25 aligned       2.0                9.3               46.1               50.7                7.2                7.1               41.1          0.5          1.5          4.8          2.8
+           moderate      3.0                5.1               20.7               19.9                9.6               11.3               26.5          1.0          2.6          4.4          3.8
+           severe        2.0                9.9               19.0               29.6                4.9               14.6               17.1          1.1          5.8          0.8          5.2
+2026-11-30 aligned       3.0                3.8                6.2                5.9                2.6                2.7                8.3          0.3          0.4          0.3          0.9
+           severe        3.0                1.4                2.1                1.7                1.3                2.1                3.0          0.2          0.3          0.3          0.5 
+
+Healthy vs severe at the same row (gap / reseat spread; >2 = clearly apart)
+                comparison  y_aligned  y_severe  n_aligned  n_severe  gap  reseat_spread  gap/spread    discs
+    2026-11-30 (same day)        0.0       0.0          1         3 1.46           0.26        5.68    ul-dr
+    2026-11-30 (same day)       30.0      30.0          3         3 1.28           0.25        5.22    ul-dr
+    2026-11-30 (same day)       60.0      60.0          3         3 1.76           0.19        9.06    ul-dr
+    2026-11-30 (same day)       85.0      85.0          3         3 0.61           0.43        1.41    ul-dr
+    2026-11-30 (same day)      125.0     125.0          3         3 1.09           0.25        4.28    ul-dr
+    2026-11-25 (same day)        0.0       0.0          2         2 2.16           1.05        2.06    ul-dr
+    2026-11-25 (same day)       20.0      20.0          2         2 2.22           1.30        1.71    ul-dr
+11-22 vs 11-23 (two days)        0.0       0.0          5         3 0.65           0.40        1.63    ul-dr
+11-22 vs 11-23 (two days)       60.0      60.0          5         3 1.60           0.67        2.38    ul-dr
+11-22 vs 11-23 (two days)      120.0     125.0          7         3 2.60           1.08        2.42    ul-dr
+    2026-11-30 (same day)        0.0       0.0          1         3 3.73           0.44        8.50 ul-dr-dl
+    2026-11-30 (same day)       30.0      30.0          3         3 2.17           0.26        8.40 ul-dr-dl
+    2026-11-30 (same day)       60.0      60.0          3         3 2.57           0.28        9.11 ul-dr-dl
+    2026-11-30 (same day)       85.0      85.0          3         3 1.84           0.47        3.88 ul-dr-dl
+    2026-11-30 (same day)      125.0     125.0          3         3 3.01           0.35        8.69 ul-dr-dl
+    2026-11-25 (same day)        0.0       0.0          2         2 2.74           1.29        2.13 ul-dr-dl
+    2026-11-25 (same day)       20.0      20.0          2         2 2.98           1.40        2.12 ul-dr-dl
+11-22 vs 11-23 (two days)        0.0       0.0          5         3 1.96           0.82        2.40 ul-dr-dl
+11-22 vs 11-23 (two days)       60.0      60.0          5         3 2.47           1.10        2.24 ul-dr-dl
+11-22 vs 11-23 (two days)      120.0     125.0          7         3 2.87           2.20        1.31 ul-dr-dl 
+
+dropping 1 stamps with missing timing or lost USB data
+Spine offset read from each 11-30 stamp (median of reseats per row)
+                                                      design  median   sd  n
+method                                mold    y_mm                         
+A saved model (ul-dr, earlier days)   aligned 0.0       0.9    18.2  NaN  1
+                                      severe  0.0      -9.3     4.5  1.1  3
+                                      aligned 30.0      0.6     1.9  0.3  3
+                                      severe  30.0      2.2     4.3  0.5  3
+                                      aligned 60.0      1.3     4.2  1.3  3
+                                      severe  60.0      8.5    18.8  0.4  3
+                                      aligned 85.0      0.2    12.1  3.2  3
+                                      severe  85.0      2.9    17.7  0.6  3
+                                      aligned 125.0    -1.5     7.4  1.6  3
+                                      severe  125.0   -11.9    10.6  1.4  3
+B retrained incl. 11-30, row held out aligned 0.0       0.9     7.9  NaN  1
+                                      severe  0.0      -9.3     6.2  1.6  3
+                                      aligned 30.0      0.6    -7.6  0.3  3
+                                      severe  30.0      2.2    -1.1  1.0  3
+                                      aligned 60.0      1.3    -0.6  1.1  3
+                                      severe  60.0      8.5     8.7  0.7  3
+                                      aligned 85.0      0.2     6.6  2.9  3
+                                      severe  85.0      2.9     7.1  0.4  3
+                                      aligned 125.0    -1.5    -0.2  1.5  3
+                                      severe  125.0   -11.9     4.3  1.3  3
+method                                 mold   
+A saved model (ul-dr, earlier days)    aligned     6.5
+                                       severe     12.6
+B retrained incl. 11-30, row held out  aligned     4.3
+                                       severe      8.0
+
+-> /home/user/new-tactile-beginnings/analysis/weighted_2026-11-30

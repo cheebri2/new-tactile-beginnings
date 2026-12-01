@@ -1,0 +1,5 @@
+held out,unit,healthy->healthy,healthy->severe,severe->healthy,severe->severe,accuracy
+pass held out,single stamp,44,6,3,46,0.909
+pass held out,5-stamp row scan,10,0,0,10,1.0
+vertebra row held out,single stamp,45,5,14,35,0.808
+vertebra row held out,5-stamp row scan,10,0,2,8,0.9
