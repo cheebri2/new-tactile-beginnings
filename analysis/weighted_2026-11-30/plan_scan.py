@@ -20,7 +20,10 @@ import argparse
 import csv
 import random
 
+# Short mold name used in the printed plan -> object name capture.py logs (same names as all earlier data).
+# "severe" and "severe_scoliosis" are the same mold; either spelling works on the command line.
 OBJECT = {"healthy": "healthy", "severe": "severe_scoliosis", "moderate": "mod_scoliosis"}
+ALIAS = {"severe_scoliosis": "severe", "mod_scoliosis": "moderate", "healthy_vertebra": "healthy", "aligned": "healthy"}
 ROWS = [0, 30, 60, 85, 125]
 XS = [-10, -5, 0, 5, 10]
 
@@ -46,7 +49,8 @@ def make_plan(seed, molds, passes, rows, xs, blank_every):
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("--seed", type=int, default=1)
-    a.add_argument("--molds", nargs="+", default=["healthy", "severe"], choices=list(OBJECT))
+    a.add_argument("--molds", nargs="+", default=["healthy", "severe"],
+                   choices=list(OBJECT) + list(ALIAS))
     a.add_argument("--passes", type=int, default=2, help="reseats of every spot (default 2)")
     a.add_argument("--rows", nargs="+", type=float, default=ROWS, help="stamp y (mm)")
     a.add_argument("--xs", nargs="+", type=float, default=XS, help="head x (mm, + right)")
@@ -54,11 +58,13 @@ def main():
     a.add_argument("--port", help="also print capture.py commands for this serial port")
     a.add_argument("--session", default="", help="session name for the capture commands (default today)")
     o = a.parse_args()
+    o.molds = list(dict.fromkeys(ALIAS.get(m, m) for m in o.molds))
 
     plan = make_plan(o.seed, o.molds, o.passes, o.rows, o.xs, o.blank_every)
     n = sum(1 for s in plan if s[0] != "blank")
     print(f"Seed {o.seed}: {n} stamps + {len(plan) - n} blanks, about {len(plan) * 0.7:.0f} min at ~40 s per stamp.")
-    print("Head turned cw90 as usual, weight on, depth 15. Lift and reseat the head for EVERY stamp.\n")
+    print("Head turned cw90 as usual, weight on, depth 15. Lift and reseat the head for EVERY stamp.")
+    print("Mold names: " + ", ".join(f"{m} = {OBJECT[m]}" for m in o.molds) + " (same mold, the long name is what capture.py logs)\n")
     print(f"{'#':>4}  {'mold':9} {'y mm':>5} {'x mm':>5}  pass")
     rows_out, last = [], None
     for i, (m, y, x, p) in enumerate(plan, 1):
