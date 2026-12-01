@@ -115,3 +115,14 @@ the signal changes as the head moves sideways, which points to a scan instead of
    the scan (e.g. where the left/right disc phase difference crosses zero), not from one stamp's level.
 2. Randomise the x order within each row (or interleave), so drift can't line up with head x.
 3. Start with a blank or two until dl settles, and leave out ur.
+
+## Plan for the lateral-scan run
+
+```
+python analysis/weighted_2026-11-30/plan_scan.py              # prints the order, writes plan_1.csv
+python analysis/weighted_2026-11-30/plan_scan.py --port COM3  # adds paste-ready capture.py commands
+```
+
+Default: healthy + severe, rows 0/30/60/85/125, x = -10/-5/0/+5/+10, 2 passes = 100 stamps + 6 blanks.
+Row order is random, molds alternate within a row, x order is random within each block, and the second
+reseat is a whole second pass. `--seed`, `--passes`, `--molds` (add `moderate`), `--rows`, `--xs` change it.
