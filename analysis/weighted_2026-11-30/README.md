@@ -69,9 +69,49 @@ The old model reads 11-30 with a large rightward bias (rows repeat within ~1 mm 
 weighted stamps are a new regime that the unweighted training doesn't cover. Training on 11-30 alone (row
 held out) doesn't work either (MAE 5-6 mm), because 9 centred rows aren't enough to learn from.
 
+## 4. Off-centre weighted stamps (head x = -10, 0, +10), offset model retrained
+
+bri added x = -10 and +10 on both molds at every row, 3 reseats, same weight, head turned cw90 (89 stamps
+in total, 1 dropped for a lost USB block). Run:
+
+```
+cd pc
+python ../analysis/weighted_2026-11-30/offset_weighted.py --data final_data
+```
+
+Same model as `pc/offset.py` (ridge on phase between discs, 50-200 Hz). Spine offset error, mm
+(`offset_weighted_summary.csv`; always answering 0 on centred severe = 7.0 mm):
+
+| discs | held out | trained on | MAE centred healthy | MAE centred severe | severe minus healthy, r with design |
+|---|---|---|---|---|---|
+| ul-dr-dl | reseat (other reseats of the same spot in training) | 11-30 | 2.9 | **2.5** | **1.0** |
+| ul-dr-dl | **vertebra row** (that mold + y never seen) | 11-30 | 5.6 | 9.2 | -0.4 |
+| ul-dr-dl | vertebra row | 11-30 + earlier days | 4.5 | 11.6 | -0.2 |
+| ul-dr-dl | whole mold | 11-30 | 4.6 | 9.0 | 0.0 |
+| ul-dr | vertebra row | 11-30 | 11.3 | 10.3 | -0.4 |
+
+- With a reseat held out it looks excellent (2.5 mm on severe, side right every time). That is only
+  because the weighted signature of each spot is now so repeatable that the model recognises the spot.
+- When the vertebra being read was never in training, it fails: worse than answering 0, and the
+  severe-minus-healthy differences (drift-free, molds stamped 2 min apart) don't follow the design.
+- What does carry over: **within a row, the model follows the head moving -10 → 0 → +10**
+  (slope 0.95, r 0.78 with that row held out; 0.94 / 0.85 with the whole mold held out). So it reads
+  *relative* lateral movement on a new vertebra, but each vertebra has its own baseline, and that
+  baseline swamps the absolute spine offset.
+- Caveat on that: bri stamped all x = 0, then all x = -10, then all x = +10 (20-40 min blocks), so slow
+  drift lines up with head x and could explain part of the within-row tracking.
+- Three discs beat two everywhere; keep dl in when it's healthy.
+
+![row held out, 3 discs](fig4_offset_rowheldout_ul-dr-dl.png)
+
 ## What this means / next data
 
-The weight is a clear improvement: reseat scatter is down 2-5x and the two molds no longer overlap at any
-row. To turn that into a spine reading, the model needs weighted training stamps with known offsets:
-on both molds, head at x = -10, -5, 0, +5, +10 at each row, 2-3 reseats, all with the weight, ideally the
-same day. Check dl is stable (a blank or two) before the first stamp, and still leave out ur.
+The weight is a clear improvement: reseat scatter is down 2-5x and every spot gives a fingerprint that
+repeats. But a single stamp still can't say where the spine is on a vertebra it hasn't seen, because
+vertebra-to-vertebra differences are bigger than the offset signal. The part that generalises is how
+the signal changes as the head moves sideways, which points to a scan instead of one stamp:
+
+1. At each row, stamp a lateral scan (x = -10, -5, 0, +5, +10) and locate the spine from the shape of
+   the scan (e.g. where the left/right disc phase difference crosses zero), not from one stamp's level.
+2. Randomise the x order within each row (or interleave), so drift can't line up with head x.
+3. Start with a blank or two until dl settles, and leave out ur.

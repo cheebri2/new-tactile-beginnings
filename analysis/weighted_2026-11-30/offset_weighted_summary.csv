@@ -1,0 +1,11 @@
+discs,held out,trained on,MAE all stamps,MAE centred,MAE centred healthy,MAE centred severe,"guess 0, centred severe","centred, median of 3 reseats MAE","side right, severe |true|>=3",sev-healthy diff MAE,sev-healthy diff r,sev-healthy diff slope
+ul-dr,reseat held out,11-30 only,6.89,4.9,5.49,4.39,6.95,4.99,1.0,6.45,0.69,1.01
+ul-dr,reseat held out,11-30 + earlier days,6.97,3.41,2.71,4.01,6.95,3.76,0.67,5.66,0.65,0.74
+ul-dr,row held out,11-30 only,11.26,10.79,11.34,10.3,6.95,11.53,0.67,13.3,-0.35,-0.57
+ul-dr,row held out,11-30 + earlier days,9.16,6.33,3.27,8.98,6.95,6.38,0.67,9.82,-0.26,-0.29
+ul-dr,mold held out,11-30 only,17.86,14.49,15.29,13.79,6.95,13.59,0.33,20.93,-0.62,-1.7
+ul-dr-dl,reseat held out,11-30 only,3.03,2.68,2.89,2.49,6.95,2.57,1.0,2.05,0.95,1.03
+ul-dr-dl,reseat held out,11-30 + earlier days,4.26,4.73,3.83,5.51,6.95,4.74,1.0,7.13,0.55,0.68
+ul-dr-dl,row held out,11-30 only,9.04,7.55,5.64,9.2,6.95,7.08,0.33,15.83,-0.45,-0.88
+ul-dr-dl,row held out,11-30 + earlier days,7.96,8.27,4.46,11.56,6.95,8.04,0.67,13.67,-0.22,-0.41
+ul-dr-dl,mold held out,11-30 only,6.23,7.0,4.64,9.04,6.95,6.85,0.67,8.35,-0.02,-0.01
