@@ -162,7 +162,7 @@ Ridge classifier on phase between ul, dr, dl (`scan_classify.csv`):
 | held out | single stamp | whole 5-stamp row scan |
 |---|---|---|
 | a pass (other pass of the same rows in training) | 91 % | **100 %** (20/20) |
-| the vertebra row (that mold + y never seen) | 81 % | **90 %** (18/20) |
+| the vertebra row (both molds at that y never seen) | 81 % | **90 %** (18/20) |
 
 Earlier batches had healthy and severe on different days, so their classification was confounded with
 the day. This is the first time it holds with both molds interleaved in one session.
@@ -212,3 +212,52 @@ noise-floor check too.
   it at the ±10 mm scale. Things worth trying: a wider mold (or a test with no side walls) to see whether
   the walls are masking the spine, a finer scan step over ±20 mm, and a re-zero blank every ~10 minutes to
   measure and remove the slow drift.
+
+## 6. How the models work, and confusion matrices
+
+All three use the same per-stamp numbers. Each stamp is one 50-400 Hz stepped sweep; the laptop's lock-in
+gives each disc's amplitude and phase (vs the drive) at every tone. We keep the 11 tones from 50 to 200 Hz
+and recorded discs ul, dr and dl (ur is weak). Features = **phase between discs**: dr minus ul and dl minus
+ul at each tone, written as cos and sin (so 350° and 10° count as close): 2 pairs x 11 tones x 2 = 44
+numbers per stamp. Phase *between* discs is used because pressing harder or a slow drift shifts all discs
+together and largely cancels out; amplitude follows pressure.
+
+**1. Healthy vs severe classifier** (`scan.py` section 2, `confusion.py`)
+- Model: ridge regression (linear regression with a penalty that keeps the 44 weights small, alpha = 10,
+  features standardised). Target 0 = healthy, 1 = severe; output above 0.5 is called severe.
+- Single stamp: one stamp's 44 numbers -> one call. Row scan: average the outputs of the 5 stamps of one
+  row in one pass (x = -10..+10), then call.
+- Validated two ways. *Pass held out*: train on pass 1, test pass 2 and vice versa (same rows were seen,
+  but a different reseat ~50 min later). *Vertebra row held out*: all stamps at one y, both molds and both
+  passes, are left out, so the model is tested at a height it never saw.
+
+![confusion](fig6_confusion.png)
+
+| held out | unit | healthy called healthy | healthy called severe | severe called healthy | severe called severe | accuracy |
+|---|---|---|---|---|---|---|
+| pass | single stamp | 44 | 6 | 3 | 46 | 91 % |
+| pass | row scan | 10 | 0 | 0 | 10 | 100 % |
+| vertebra row | single stamp | 45 | 5 | 14 | 35 | 81 % |
+| vertebra row | row scan | 10 | 0 | 2 | 8 | 90 % |
+
+The 2 wrong row scans are both severe at y = 125 (T8, the top row, both passes) called healthy. With the
+vertebra held out, mistakes lean towards calling severe "healthy" (14 vs 5 single stamps).
+
+**2. Row-scan spine locator** (`scan.py` section 3)
+- Idea: don't trust a stamp's level (each vertebra has its own baseline), use how the 44 numbers *change*
+  as the head steps -10 -> +10 mm across one row.
+- Training: for every training stamp, u = head x minus the true spine x (from bri's mold map). Each feature
+  is fitted as a cubic curve in u, after subtracting each scan's own average (removes the vertebra
+  baseline and drift). That gives a template: "how the features change with head-to-spine offset".
+- Reading a scan: try every spine position s from -20 to +20 mm in 0.1 mm steps, predict the 5 stamps'
+  features at u = x - s, subtract their average, and keep the s that matches best (least squares).
+- Validated with the vertebra row held out: that mold at that y (both passes) is never in the template.
+- Compared with offset.py's single-stamp ridge (one stamp -> spine x directly), same hold-out.
+
+**3. Cobb** (`scan.py` section 4, formulas in `pc/cobb.py`)
+- Input: the locator's spine x at the 5 rows of one mold, placed at height y + 47 mm (sensor centre).
+- Segment Cobb: tilt of each neighbouring pair, atan(dx / dy); Cobb = most tilted one way minus most
+  tilted the other way (closest to the clinical definition). Also a half-sine "c-curve" fit for reference.
+- Done per pass and on the mean of the 2 passes, against the design spine at the same rows (severe 41.2°,
+  healthy 3.8°; 47.4° is at the process centres, which the rows don't sit exactly on).
+- Cobb inherits the locator's errors, so it is only as good as section 3.
